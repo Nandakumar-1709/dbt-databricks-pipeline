@@ -1,0 +1,6 @@
+target/
+dbt_packages/
+dbt_interanl_packages/
+logs/
+.env
+dbt_internal_packages/
