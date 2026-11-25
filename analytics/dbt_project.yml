@@ -5,3 +5,16 @@ profile: databricks
 clean-targets:
   - "target"
   - "dbt_packages"
+
+# Models Materialization
+models:
+  analytics:
+    staging:
+      +materialized: view
+      +schema: staging # Creates schema in the catalog
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

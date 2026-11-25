@@ -11,3 +11,6 @@ wheels/
 
 # sqltools extensions addon packages
 .vscode/
+
+# dev catalog sql file(queing)
+dev.session.sql
