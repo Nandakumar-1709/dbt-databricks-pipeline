@@ -15,7 +15,7 @@ cleaned AS(
         job_schedule_type,
         job_work_from_home,
         job_extensions_raw,
-        job_detected_extensions_raw,
+        --job_detected_extensions_raw,
         search_time AS searched_at,
         search_date,
         search_term,

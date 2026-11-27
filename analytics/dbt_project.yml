@@ -9,6 +9,9 @@ clean-targets:
 # Models Materialization
 models:
   analytics:
+    +persist_docs:
+      relation: true
+      columns: true
     staging:
       +materialized: view
       +schema: staging # Creates schema in the catalog

@@ -2,7 +2,7 @@ sources:
   - name: jobs
     database: raw # Refers the Catalog from the databricks Where raw data injected.
     schema: jobs # schema from databricks.
-    tables: # table details.
+    tables:
       - name: raw_job_postings
         description: One row per posting per scrape event.
       - name: raw_job_skills
