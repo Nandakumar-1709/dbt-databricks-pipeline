@@ -9,7 +9,7 @@
 WITH source AS (
     SELECT *
     FROM {{ source('jobs', 'raw_job_postings') }}
-    WHERE error IS NOT TRUE  -- Filter out rows flagged with errors in raw data
+    WHERE error IS NOT TRUE AND job_id IS NOT NULL  -- Filter out rows flagged with errors in raw data
 ),
 
 -- Parse raw JSON extensions into an array<string> for downstream flag generation
