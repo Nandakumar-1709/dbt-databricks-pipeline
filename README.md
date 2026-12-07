@@ -27,8 +27,6 @@ Raw scrapes flow through the medallion layers — raw → staging → intermedia
 
 And the dbt features doing the work:
 
-And the dbt features doing the work:
-
 | dbt Feature | How I Used It |
 | --- | --- |
 | Declared sources | `source('jobs', 'raw_job_postings')` — no hardcoded paths |
