@@ -1,3 +1,4 @@
+{#
 -- {% macro parse_salary(part) -%}
 --     {%- if part == 'min' -%}
 --         TRY_CAST(
@@ -25,6 +26,7 @@
 --         END
 --     {% endif %}
 -- {%- endmacro %}
+#}
 
 {% macro parse_salary(column_name, part='min', indent=8) -%}
     {%- set pad = ' ' * indent -%}
