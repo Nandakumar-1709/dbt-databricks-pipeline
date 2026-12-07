@@ -21,7 +21,7 @@ A production dbt pipeline on **Databricks** over 843,097 raw job-posting scrapes
 
 ## ⚙️ Pipeline Architecture
 
-Raw scrapes flow through the medallion layers — raw → staging → intermediate → the star-schema marts — while snapshots capture history off staging. The lineage graph below is every model dbt builds:
+Raw scrapes flow through the medallion layers — raw → staging → intermediate → the star-schema marts — while snapshots capture history off staging. The lineage graph below is those relevant to the fact table build:
 
 ![dbt lineage graph](img/lineage.png)
 
@@ -63,7 +63,7 @@ Any BI tool connects straight to the warehouse — SQL editor, Excel, Power BI, 
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
-**→[]()**
+**→[https://nandakumar-1709.github.io/dbt-databricks-pipeline/](https://nandakumar-1709.github.io/dbt-databricks-pipeline/)**
 
 The site shows:
 
@@ -90,3 +90,19 @@ dbt snapshot                             # one SCD2 pass (nightly in production)
 Backfill a year of snapshot history in one query: paste [`scripts/backfill_job_postings_snapshot.sql`](scripts/backfill_job_postings_snapshot.sql) into the SQL editor — `dbt snapshot` takes over seamlessly afterwards.
 
 ---
+
+## 📁 Project layout
+
+```text
+.
+├── analytics/
+│   ├── dbt_project.yml
+│   ├── models/                       # staging → intermediate → marts (the star)
+│   ├── snapshots/                    # SCD2: job_postings_snapshot
+│   ├── seeds/                        # the skill taxonomy
+│   ├── macros/                       # parse_salary + generate_schema_name
+│   ├── tests/                        # singular + custom generic
+│   └── analyses/                     # the questions
+├── scripts/                          # load_raw.py (the job's ingest task) + snapshot backfill
+└── img/                              # README assets
+```
